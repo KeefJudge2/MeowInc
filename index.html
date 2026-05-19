@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Clicker</title>
+  </head>
+  <body>
+    <div id="app">
+      <header id="top-bar">
+        <h1>Cookie Clicker</h1>
+        <div id="header-actions">
+          <button id="save-btn">Save</button>
+          <button id="reset-btn">Reset</button>
+        </div>
+      </header>
+
+      <main id="game">
+        <section id="left-panel">
+          <div id="cookie-stats">
+            <div id="cookies-count">
+              <span id="cookies-display">0</span>
+              <span class="label">cookies</span>
+            </div>
+            <div class="stat-row">
+              <span>Total baked:</span>
+              <span id="total-cookies-display">0</span>
+            </div>
+            <div class="stat-row">
+              <span>Per second:</span>
+              <span id="cps-display">0.0</span>
+            </div>
+            <div class="stat-row">
+              <span>Per click:</span>
+              <span id="cpc-display">1</span>
+            </div>
+          </div>
+          <button id="big-cookie" aria-label="Click to bake a cookie">🍪</button>
+        </section>
+
+        <section id="right-panel">
+          <div id="upgrades-section" style="display:none">
+            <h2>Upgrades</h2>
+            <div id="upgrades-list"></div>
+          </div>
+          <div id="buildings-section">
+            <h2>Buildings</h2>
+            <div id="buildings-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

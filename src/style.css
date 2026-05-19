@@ -1,0 +1,307 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1a1209;
+  --panel-bg: #231a0e;
+  --border: #4a3520;
+  --accent: #c8860a;
+  --accent-hover: #e09c0c;
+  --text: #f0dfc0;
+  --text-muted: #a08060;
+  --disabled: #555;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ── Top bar ── */
+#top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--panel-bg);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+#top-bar h1 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+#header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+#header-actions button {
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+#header-actions button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Game layout ── */
+#game {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Left panel ── */
+#left-panel {
+  width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+#cookie-stats {
+  width: 100%;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+#cookies-count {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#cookies-display {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+#cookies-count .label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.stat-row span:last-child {
+  color: var(--text);
+  font-weight: 600;
+}
+
+#big-cookie {
+  font-size: 6rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  filter: drop-shadow(0 0 12px rgba(200, 134, 10, 0.4));
+  transition: transform 0.08s, filter 0.08s;
+  user-select: none;
+}
+
+#big-cookie:active {
+  transform: scale(0.92);
+  filter: drop-shadow(0 0 20px rgba(200, 134, 10, 0.8));
+}
+
+#big-cookie:hover {
+  filter: drop-shadow(0 0 18px rgba(200, 134, 10, 0.6));
+}
+
+/* ── Right panel ── */
+#right-panel {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#right-panel h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* ── Upgrades ── */
+#upgrades-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.upgrade-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  opacity: 0.6;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.upgrade-item.affordable {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.upgrade-name {
+  font-weight: 600;
+  font-size: 13px;
+  min-width: 160px;
+}
+
+.upgrade-desc {
+  flex: 1;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ── Buildings ── */
+#buildings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.building-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  opacity: 0.55;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.building-row.affordable {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.building-emoji {
+  font-size: 1.6rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.building-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.building-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.building-desc {
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.building-owned {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 28px;
+  text-align: center;
+}
+
+/* ── Buy buttons ── */
+.buy-btn {
+  padding: 5px 12px;
+  background: var(--accent);
+  border: none;
+  border-radius: 4px;
+  color: #1a1209;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s;
+}
+
+.buy-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.buy-btn:disabled {
+  background: var(--disabled);
+  color: #888;
+  cursor: not-allowed;
+}
+
+/* ── Toast ── */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--accent);
+  color: #1a1209;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 100;
+}
+
+#toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
