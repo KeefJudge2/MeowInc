@@ -5,14 +5,14 @@
 }
 
 :root {
-  --bg: #1a1209;
-  --panel-bg: #231a0e;
-  --border: #4a3520;
-  --accent: #c8860a;
-  --accent-hover: #e09c0c;
-  --text: #f0dfc0;
-  --text-muted: #a08060;
-  --disabled: #555;
+  --bg: #13101e;
+  --panel-bg: #1c182d;
+  --border: #2d2845;
+  --accent: #c084fc;
+  --accent-hover: #d4a0ff;
+  --text: #ede9f8;
+  --text-muted: #8878b0;
+  --disabled: #3a3355;
 }
 
 body {
@@ -128,41 +128,91 @@ body {
 }
 
 #big-cookie {
-  font-size: 6rem;
+  font-size: 9rem;
   background: none;
   border: none;
   cursor: pointer;
   line-height: 1;
-  filter: drop-shadow(0 0 12px rgba(200, 134, 10, 0.4));
+  filter: drop-shadow(0 0 12px rgba(192, 132, 252, 0.4));
   transition: transform 0.08s, filter 0.08s;
   user-select: none;
 }
 
 #big-cookie:active {
   transform: scale(0.92);
-  filter: drop-shadow(0 0 20px rgba(200, 134, 10, 0.8));
+  filter: drop-shadow(0 0 20px rgba(192, 132, 252, 0.9));
 }
 
 #big-cookie:hover {
-  filter: drop-shadow(0 0 18px rgba(200, 134, 10, 0.6));
+  filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.65));
 }
 
 /* ── Right panel ── */
 #right-panel {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Tab bar ── */
+#tab-bar {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color 0.15s, border-color 0.15s;
+  position: relative;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab-btn.has-available:not(.active)::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: badge-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ── Tab panels ── */
+.tab-panel {
+  flex: 1;
   overflow-y: auto;
   padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-#right-panel h2 {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-  margin-bottom: 8px;
+  gap: 4px;
 }
 
 /* ── Upgrades ── */
@@ -180,13 +230,20 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 8px 10px;
+  overflow: hidden;
   opacity: 0.6;
-  transition: opacity 0.15s, border-color 0.15s;
+  cursor: not-allowed;
+  transition: opacity 0.15s, border-color 0.15s, filter 0.15s;
 }
 
 .upgrade-item.affordable {
   opacity: 1;
   border-color: var(--accent);
+  cursor: pointer;
+}
+
+.upgrade-item.affordable:hover {
+  filter: brightness(1.15);
 }
 
 .upgrade-name {
@@ -216,13 +273,20 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 8px 10px;
+  overflow: hidden;
   opacity: 0.55;
-  transition: opacity 0.15s, border-color 0.15s;
+  cursor: not-allowed;
+  transition: opacity 0.15s, border-color 0.15s, filter 0.15s;
 }
 
 .building-row.affordable {
   opacity: 1;
   border-color: var(--accent);
+  cursor: pointer;
+}
+
+.building-row.affordable:hover {
+  filter: brightness(1.15);
 }
 
 .building-emoji {
@@ -266,22 +330,16 @@ body {
   background: var(--accent);
   border: none;
   border-radius: 4px;
-  color: #1a1209;
+  color: #13101e;
   font-weight: 700;
   font-size: 12px;
-  cursor: pointer;
   white-space: nowrap;
-  transition: background 0.12s;
-}
-
-.buy-btn:hover:not(:disabled) {
-  background: var(--accent-hover);
+  pointer-events: none;
 }
 
 .buy-btn:disabled {
   background: var(--disabled);
   color: #888;
-  cursor: not-allowed;
 }
 
 /* ── Toast ── */
@@ -291,7 +349,7 @@ body {
   left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: var(--accent);
-  color: #1a1209;
+  color: #13101e;
   font-weight: 700;
   padding: 8px 20px;
   border-radius: 20px;

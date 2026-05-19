@@ -36,6 +36,15 @@ cookieBtn.addEventListener("click", () => {
   state = click(state);
 });
 
+document.querySelectorAll<HTMLButtonElement>(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll<HTMLElement>(".tab-panel").forEach((p) => (p.style.display = "none"));
+    btn.classList.add("active");
+    document.getElementById(`${btn.id.replace("tab-", "")}-panel`)!.style.display = "";
+  });
+});
+
 document.getElementById("save-btn")!.addEventListener("click", () => {
   save();
   showToast("Game saved!");

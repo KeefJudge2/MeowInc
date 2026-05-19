@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cookie Clicker</title>
+    <title>Meow Inc.</title>
   </head>
   <body>
     <div id="app">
       <header id="top-bar">
-        <h1>Cookie Clicker</h1>
+        <h1>Meow Inc.</h1>
         <div id="header-actions">
           <button id="save-btn">Save</button>
           <button id="reset-btn">Reset</button>
@@ -18,13 +18,14 @@
 
       <main id="game">
         <section id="left-panel">
+          <button id="big-cookie" aria-label="Click to catch a fish">🐱</button>
           <div id="cookie-stats">
             <div id="cookies-count">
               <span id="cookies-display">0</span>
-              <span class="label">cookies</span>
+              <span class="label">fish</span>
             </div>
             <div class="stat-row">
-              <span>Total baked:</span>
+              <span>Total caught:</span>
               <span id="total-cookies-display">0</span>
             </div>
             <div class="stat-row">
@@ -36,17 +37,18 @@
               <span id="cpc-display">1</span>
             </div>
           </div>
-          <button id="big-cookie" aria-label="Click to bake a cookie">🍪</button>
         </section>
 
         <section id="right-panel">
-          <div id="upgrades-section" style="display:none">
-            <h2>Upgrades</h2>
-            <div id="upgrades-list"></div>
+          <div id="tab-bar">
+            <button class="tab-btn active" id="tab-buildings">Buildings</button>
+            <button class="tab-btn" id="tab-upgrades">Upgrades</button>
           </div>
-          <div id="buildings-section">
-            <h2>Buildings</h2>
+          <div class="tab-panel" id="buildings-panel">
             <div id="buildings-list"></div>
+          </div>
+          <div class="tab-panel" id="upgrades-panel" style="display:none">
+            <div id="upgrades-list"></div>
           </div>
         </section>
       </main>
